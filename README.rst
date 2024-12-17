@@ -2,6 +2,18 @@
 Opinionated Vim plugin for DepoXy 🤙
 ####################################
 
+Deprecation Notice
+==================
+
+Please update to nvim-lazyb/LazyVim/Neovim
+------------------------------------------
+
+This plugin is no longer maintained.
+
+The author has since migrated to a LazyVim-derived Neovim environment:
+
+https://github.com/landonb/nvim-lazyb#🧸
+
 About This Plugin
 =================
 
