@@ -45,7 +45,7 @@ let g:loaded_vim_depoxy_vim_minimal_sometimes = 1
 "   - We could write a dob() function in Bash to capture and
 "     preprocess calls to it.
 "
-"     - See `pass_safe` for a single wrapper that sets
+"     - See `_dxy_pass_safe` for a single wrapper that sets
 "       VIM_EDIT_JUICE_EXIT_ON_SAVE=1 for the `pass edit` command:
 "
 "       ~/.depoxy/stints/1509/home/.kit/sh/home-fries/.bashrc-bin/bashrc.private.pass-edit.sh
@@ -107,7 +107,7 @@ let g:loaded_vim_depoxy_vim_minimal_sometimes = 1
 "  echom 'GGGPID: ' .. system('gpid="$(ps -o ppid= -p ${PPID} | tr -d " ")" ;ggpid="$(ps -o ppid= -p ${gpid} | tr -d " ")" ;gggpid="$(ps -o ppid= -p ${ggpid} | tr -d " ")" ;ps -o command= -p ${gggpid}')
 "
 " - SAVVY: We'll check if called from `pass edit`, but it's unnecessary
-"   because `pass_safe` uses VIM_EDIT_JUICE_EXIT_ON_SAVE=1.
+"   because `_dxy_pass_safe` uses VIM_EDIT_JUICE_EXIT_ON_SAVE=1.
 "   - CXREF: ~/.depoxy/ambers/core/passstore.sh
 
 function! MapCtrlSSaveAndExitForSpecialApps() abort
