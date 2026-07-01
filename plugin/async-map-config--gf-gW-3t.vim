@@ -63,7 +63,7 @@ endif
 " Use `gf` in insert and visual mode to run normal mode `gf`.
 "
 " CXREF:
-" ~/.kit/nvim/embrace-vim/start/vim-goto-file-sh/after/plugin/async-mode-maps.vim
+" ~/.kit/nvim/embrace-vim/start/vim-goto-file-improved/after/plugin/async-mode-maps.vim
 
 function! s:CreateMaps_gf() abort
   let g:vim_goto_file_add_insert_mode_map = 1
