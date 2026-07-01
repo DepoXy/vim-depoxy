@@ -37,7 +37,7 @@ let g:loaded_vim_depoxy_buffer_delights_config = 1
 " CXREF:
 " ~/.kit/nvim/embrace-vim/start/vim-buffer-delights/autoload/embrace/windows.vim
 
-function! s:CreateMaps__CloseVimHelpWindow(key_sequence = '<Leader>dG') abort
+function! s:CreateMaps__CloseVimHelpWindow(key_sequence = '<LocalLeader>dG') abort
   nnoremap <silent> <script> <Plug>(vim-depoxy-close-vim-help-window)
     \ :call g:embrace#windows#CloseVimHelpWindow()<CR>
 
@@ -46,12 +46,12 @@ function! s:CreateMaps__CloseVimHelpWindow(key_sequence = '<Leader>dG') abort
   execute 'inoremap ' .. a:key_sequence .. ' <C-O><Plug>(vim-depoxy-close-vim-help-window)'
 endfunction
 
-call s:CreateMaps__CloseVimHelpWindow('<Leader>dG')
+call s:CreateMaps__CloseVimHelpWindow('<LocalLeader>dG')
 
 " -------------------------------------------------------------------
 
 " Open Scratch window with \dN (and enter Insert mode)
 " ----------------------------
-nnoremap <silent> <Leader>dN :call g:embrace#scratch#CreateScratchWindow()<CR>i
-inoremap <silent> <Leader>dN <C-o>:call g:embrace#scratch#CreateScratchWindow()<CR>
+nnoremap <silent> <LocalLeader>dN :call g:embrace#scratch#CreateScratchWindow()<CR>i
+inoremap <silent> <LocalLeader>dN <C-o>:call g:embrace#scratch#CreateScratchWindow()<CR>
 

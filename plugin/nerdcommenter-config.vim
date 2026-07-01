@@ -144,41 +144,41 @@ let g:NERDMenuMode = 0
 "
 "   - Comment out the current line or text selected in visual mode.
 "   
-"     [count]<leader>cc |NERDCommenterComment|
+"     [count]<LocalLeader>cc |NERDCommenterComment|
 "
 "   - Same as cc but forces nesting.
 "
-"     [count]<leader>cn |NERDCommenterNested|
+"     [count]<LocalLeader>cn |NERDCommenterNested|
 "
 "   - Toggles the comment state of the selected line(s).
 "     - If the topmost selected line is commented, all
 "       selected lines are uncommented and vice versa.
 "
-"     [count]<leader>c<space> |NERDCommenterToggle|
+"     [count]<LocalLeader>c<space> |NERDCommenterToggle|
 "
 "   - Comments the given lines using only one set of multipart delimiters.
 "
-"     [count]<leader>cm |NERDCommenterMinimal|
+"     [count]<LocalLeader>cm |NERDCommenterMinimal|
 "
 "   - Toggles the comment state of the selected line(s) individually.
 "
-"     [count]<leader>ci |NERDCommenterInvert|
+"     [count]<LocalLeader>ci |NERDCommenterInvert|
 "
 "   - Comments out the selected lines with a pretty block formatted layout.
 "
-"     [count]<leader>cs |NERDCommenterSexy|
+"     [count]<LocalLeader>cs |NERDCommenterSexy|
 "
 "   - Same as cc except that the commented line(s) are yanked first.
 "
-"     [count]<leader>cy |NERDCommenterYank|
+"     [count]<LocalLeader>cy |NERDCommenterYank|
 "
 "   - Comments the current line from the cursor to the end of line.
 "
-"     <leader>c$ |NERDCommenterToEOL|
+"     <LocalLeader>c$ |NERDCommenterToEOL|
 "
 "   - Adds comment delimiters to the end of line and goes into insert mode between them.
 "
-"     <leader>cA |NERDCommenterAppend|
+"     <LocalLeader>cA |NERDCommenterAppend|
 "
 "   - Adds comment delimiters at the current cursor position and inserts between. Disabled by default.
 "
@@ -186,16 +186,16 @@ let g:NERDMenuMode = 0
 "
 "   - Switches to the alternative set of delimiters.
 "
-"     <leader>ca |NERDCommenterAltDelims|
+"     <LocalLeader>ca |NERDCommenterAltDelims|
 "
 "   - Same as |NERDCommenterComment| except that the delimiters are
-"     aligned down the left side (<leader>cl) or both sides (<leader>cb).
+"     aligned down the left side (<LocalLeader>cl) or both sides (<LocalLeader>cb).
 "
-"     [count]<leader>cl |NERDCommenterAlignLeft [count]<leader>cb |NERDCommenterAlignBoth
+"     [count]<LocalLeader>cl |NERDCommenterAlignLeft [count]<LocalLeader>cb |NERDCommenterAlignBoth
 "
 "   - Uncomments the selected line(s).
 "
-"     [count]<leader>cu |NERDCommenterUncomment|
+"     [count]<LocalLeader>cu |NERDCommenterUncomment|
 "
 "   Motions
 "
@@ -204,13 +204,13 @@ let g:NERDMenuMode = 0
 "
 "   - For example, to add motions to toggle comments on the paragraph text object you could use:
 "
-"     nnoremap <silent> <leader>c} V}:call nerdcommenter#Comment('x', 'toggle')<CR>
-"     nnoremap <silent> <leader>c{ V{:call nerdcommenter#Comment('x', 'toggle')<CR>
+"     nnoremap <silent> <LocalLeader>c} V}:call nerdcommenter#Comment('x', 'toggle')<CR>
+"     nnoremap <silent> <LocalLeader>c{ V{:call nerdcommenter#Comment('x', 'toggle')<CR>
 "
 " 2021-01-25: AFAICT: \c} will comment down to and including next blank line;
 "                 and \c{ will comment up in the same fashion, including blank.
-nnoremap <silent> <leader>c} V}:call nerdcommenter#Comment('x', 'toggle')<CR>
-nnoremap <silent> <leader>c{ V{:call nerdcommenter#Comment('x', 'toggle')<CR>
+nnoremap <silent> <LocalLeader>c} V}:call nerdcommenter#Comment('x', 'toggle')<CR>
+nnoremap <silent> <LocalLeader>c{ V{:call nerdcommenter#Comment('x', 'toggle')<CR>
 
 " ***
 
@@ -228,13 +228,13 @@ function! s:ManageMapNERDCommenter(create, modes, target, combo)
         if l:mode == 'i'
           let l:ctrl_o = '<C-o>'
         endif
-        execute l:mode . 'map <leader>' . a:combo . ' ' . l:ctrl_o . l:plug
+        execute l:mode . 'map <LocalLeader>' . a:combo . ' ' . l:ctrl_o . l:plug
       endif
     else
       " Not a trivial way to check if specific keys are mapped,
       " so just clobber.
       " https://vi.stackexchange.com/a/17592  # re: lh#mapping#who_maps
-      execute 'silent! ' . l:mode . 'unmap <leader>' . a:combo
+      execute 'silent! ' . l:mode . 'unmap <LocalLeader>' . a:combo
     endif
   endfor
 endfunction
@@ -268,7 +268,7 @@ function! s:ManageMaps(create)
   "   Not for something code related. If anything, all comments are sexy.
   "   But let's not sexualize code, even if it is just using the term itself
   "   and not actually describing anything, but it's still a messed up mnemonic
-  "   for my brain. Like, I'll type <leader>c, and then I think, Oh, yeah, 's'
+  "   for my brain. Like, I'll type <LocalLeader>c, and then I think, Oh, yeah, 's'
   "   is for Sexy. Which is not what I like to have to think when I code.
   "   So Let's not have that. - Default: Sexy: 'cs'
   " - Ideas: Use 'f': Fuller comments? Or 'l': multiLine comments? I guess 's'
@@ -292,8 +292,8 @@ function! s:ManageMaps(create)
   " Most combos are conveniently on same (left) side of (US) keyboard,
   " but NERDCommenter defaults Uncomment to 'cu' (For the Mnemonic!).
   " - (lb): I first tried 'cx', like the standard ctrl-'x' Cut complement to
-  "         ctrl-'c' Copy. Or, in parlance: <leader>c-'c' Comment, and the
-  "         complementary <leader>c-'x' remove (niX) comment.
+  "         ctrl-'c' Copy. Or, in parlance: <LocalLeader>c-'c' Comment, and the
+  "         complementary <LocalLeader>c-'x' remove (niX) comment.
   " - But on 2d thought, if I plan to use 'AlignLeft' more so than 'Comment'
   "   or 'Invert', and 'AlignLeft' is mapped to 'cs', then, on a US keyboard,
   "   the adjacent-ish 'cd' mapping makes it easy to toggle comments back and

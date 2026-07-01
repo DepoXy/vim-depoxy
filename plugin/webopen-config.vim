@@ -42,13 +42,13 @@ let g:loaded_vim_depoxy_webopen_config = 1
 " - Set to the empty string to inhibit the maps for the specified feature.
 if 0
   " Similar to g:vim_webopen_maps, below, but without bonus 'gW' map.
-  let g:vim_webopen_open_url_seq = "<Leader>U"
-  let g:vim_webopen_google_define_seq = "<Leader>D"
-  let g:vim_webopen_google_search_seq = "<Leader>W"
+  let g:vim_webopen_open_url_seq = "<LocalLeader>U"
+  let g:vim_webopen_google_define_seq = "<LocalLeader>D"
+  let g:vim_webopen_google_search_seq = "<LocalLeader>W"
   " let g:vim_webopen_open_incognito_seq = "g!"
-  let g:vim_webopen_open_incognito_seq = "<Leader>P"
-  let g:vim_webopen_open_url_github_seq = "<Leader>og"
-  let g:vim_webopen_thesaurus_search_seq = "<Leader>T"
+  let g:vim_webopen_open_incognito_seq = "<LocalLeader>P"
+  let g:vim_webopen_open_url_github_seq = "<LocalLeader>og"
+  let g:vim_webopen_thesaurus_search_seq = "<LocalLeader>T"
 endif
 
 " Option 2: Define single global variable mapping.
@@ -61,8 +61,8 @@ endif
 "     { 'open': {} }
 " - Or, to inhibit maps for a specific mode, set the nested
 "   dictionary value to an empty string or an empty list, e.g.,
-"     { 'open': { 'nmap': '', 'imap': [], 'vmap': '<Leader>T' } }
-"   will only wire <Leader>T in visual mode to open URL, and
+"     { 'open': { 'nmap': '', 'imap': [], 'vmap': '<LocalLeader>T' } }
+"   will only wire <LocalLeader>T in visual mode to open URL, and
 "   it will skip the normal and insert mode maps for open URL.
 " - Note the plugin prefers using g:vim_webopen_maps, but
 "   if a top-level key is not found, it'll fallback the Option 1
@@ -76,7 +76,7 @@ endif
 "   (I know, I should seriously read the docs front to back) and now I'm
 "   thinking that maybe `gW` makes sense ("go Web"), which is not mapped by Vim.
 "   - So trying gW, but leaving historic \T sequence that's been wired for a spell,
-"     especially because <Leader>T is wired in multiple modes modes.
+"     especially because <LocalLeader>T is wired in multiple modes modes.
 "   - 2020-09-01: (lb): Unbound/Available: gS, gW, g!. Taken: gP, g@, g#...
 
 " FIXME/2025-02-23: Add key descriptions for which-key.
@@ -86,15 +86,15 @@ if 1
     \ {
     \   "open":
     \     {
-    \       "nmap": [ "<Leader>U", "gW" ],
-    \       "imap": "<Leader>U",
-    \       "vmap": "<Leader>U",
+    \       "nmap": [ "<LocalLeader>U", "gW" ],
+    \       "imap": "<LocalLeader>U",
+    \       "vmap": "<LocalLeader>U",
     \     },
-    \   "define": "<Leader>D",
-    \   "search": "<Leader>W",
+    \   "define": "<LocalLeader>D",
+    \   "search": "<LocalLeader>W",
     \   "incognito": { "nmap": "g!" },
-    \   "github": "<Leader>og",
-    \   "thesaurus": "<Leader>T",
+    \   "github": "<LocalLeader>og",
+    \   "thesaurus": "<LocalLeader>T",
     \ }
 endif
 
@@ -107,27 +107,27 @@ if 0
   let g:vim_webopen_maps.search = {}
   let g:vim_webopen_maps.incognito = {}
 
-  let g:vim_webopen_maps.open.nmap = [ "<Leader>U", "gW" ]
-  let g:vim_webopen_maps.open.imap = "<Leader>U"
-  let g:vim_webopen_maps.open.vmap = "<Leader>U"
+  let g:vim_webopen_maps.open.nmap = [ "<LocalLeader>U", "gW" ]
+  let g:vim_webopen_maps.open.imap = "<LocalLeader>U"
+  let g:vim_webopen_maps.open.vmap = "<LocalLeader>U"
 
-  let g:vim_webopen_maps.define.nmap = "<Leader>D"
-  let g:vim_webopen_maps.define.imap = "<Leader>D"
-  let g:vim_webopen_maps.define.vmap = "<Leader>D"
+  let g:vim_webopen_maps.define.nmap = "<LocalLeader>D"
+  let g:vim_webopen_maps.define.imap = "<LocalLeader>D"
+  let g:vim_webopen_maps.define.vmap = "<LocalLeader>D"
 
-  let g:vim_webopen_maps.search.nmap = "<Leader>W"
-  let g:vim_webopen_maps.search.imap = "<Leader>W"
-  let g:vim_webopen_maps.search.vmap = "<Leader>W"
+  let g:vim_webopen_maps.search.nmap = "<LocalLeader>W"
+  let g:vim_webopen_maps.search.imap = "<LocalLeader>W"
+  let g:vim_webopen_maps.search.vmap = "<LocalLeader>W"
 
   let g:vim_webopen_maps.incognito.nmap = "g!"
 
-  let g:vim_webopen_maps.github.nmap = "<Leader>og"
-  let g:vim_webopen_maps.github.imap = "<Leader>og"
-  let g:vim_webopen_maps.github.vmap = "<Leader>og"
+  let g:vim_webopen_maps.github.nmap = "<LocalLeader>og"
+  let g:vim_webopen_maps.github.imap = "<LocalLeader>og"
+  let g:vim_webopen_maps.github.vmap = "<LocalLeader>og"
 
-  let g:vim_webopen_maps.thesaurus.nmap = "<Leader>T"
-  let g:vim_webopen_maps.thesaurus.imap = "<Leader>T"
-  let g:vim_webopen_maps.thesaurus.vmap = "<Leader>T"
+  let g:vim_webopen_maps.thesaurus.nmap = "<LocalLeader>T"
+  let g:vim_webopen_maps.thesaurus.imap = "<LocalLeader>T"
+  let g:vim_webopen_maps.thesaurus.vmap = "<LocalLeader>T"
 endif
 
 " If you'd like each URL to open in a new browser tab in an

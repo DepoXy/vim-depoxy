@@ -31,8 +31,8 @@ function! s:CreateMaps()
   " ~/.kit/nvim/vim-scripts/start/bbye/plugin/bbye.vim
   " 
   " CALSO: <LocalLeader>dC | <Alt-f>c — the same.
-  nnoremap <Leader>dC <cmd>Bdelete<CR>
-  inoremap <Leader>dC <cmd>Bdelete<CR>
+  nnoremap <LocalLeader>dC <cmd>Bdelete<CR>
+  inoremap <LocalLeader>dC <cmd>Bdelete<CR>
 
   " Save all buffers, close all buffers, and quit — so next
   " instance starts with a fresh session.
@@ -40,8 +40,8 @@ function! s:CreateMaps()
   "        <M-f>e → s:RecreateDubsVimMappings()
   "        <M-f>x → s:RecreateBuiltinMenuMappings_File()
   " ~/.kit/nvim/landonb/dubs_appearance/plugin/mimic_menu_keymap.vim
-  nnoremap <Leader>dQ :wa<CR>:only<CR>:enew<CR>:BufOnly<CR>:qa<CR>
-  inoremap <Leader>dQ <C-o>:wa<CR><C-O>:only<CR><C-O>:enew<CR><C-O>:BufOnly<CR><C-O>:qa<CR>
+  nnoremap <LocalLeader>dQ :wa<CR>:only<CR>:enew<CR>:BufOnly<CR>:qa<CR>
+  inoremap <LocalLeader>dQ <C-o>:wa<CR><C-O>:only<CR><C-O>:enew<CR><C-O>:BufOnly<CR><C-O>:qa<CR>
 endfunction
 
 call s:CreateMaps()

@@ -1,4 +1,4 @@
-" mergetool <leader>dx :substitute helps remove <<<<<<< ||||||| ======= >>>>>>>.
+" mergetool <LocalLeader>dx :substitute helps remove <<<<<<< ||||||| ======= >>>>>>>.
 " Author: Landon Bouma <https://tallybark.com/>
 " Project: https://github.com/DepoXy/vim-depoxy#🤙
 " License: https://creativecommons.org/publicdomain/zero/1.0/
@@ -23,7 +23,7 @@ let g:loaded_vim_depoxy_git_rebase_conflict = 1
 
 " -------------------------------------------------------------------
 
-" Bind <leader>dx to a substitute command that removes
+" Bind <LocalLeader>dx to a substitute command that removes
 " the <<< === >>> hunk delimiters.
 "
 " Thanks to a comment by tecfu for the substitute command below:
@@ -50,13 +50,13 @@ let g:loaded_vim_depoxy_git_rebase_conflict = 1
 "   But if it were, ensure there's no space between the <CR>
 "   and the final `|`, otherwise the map consumes that space.
 "   - E.g. with `endif`, it'd look like this:
-"       autocmd DiffUpdated * if &diff | nnoremap <leader>dx :.,$s/^\(...\).*\n//gc<CR>| endif
+"       autocmd DiffUpdated * if &diff | nnoremap <LocalLeader>dx :.,$s/^\(...\).*\n//gc<CR>| endif
 
 function! s:CreateConflictMarkerRemovalMaps()
   augroup conflict_marker_removal_autocommands
     au!
 
-    autocmd DiffUpdated * if &diff | nnoremap <leader>dx
+    autocmd DiffUpdated * if &diff | nnoremap <LocalLeader>dx
       \ :.,$s/^\(<\{7}\\|^\|\{7}\\|^=\{7}\\|^>\{7}\).*\n//gc<CR>
   augroup END
 endfunction

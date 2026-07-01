@@ -28,7 +28,7 @@ let g:loaded_vim_depoxy_fugitive_config = 1
 "   if you opened that.
 " - And 'gq' *only* works from the blame window.
 "
-" - We'll add <Leader>fc (mnemonic: Fugitive Close) that closes all
+" - We'll add <LocalLeader>fc (mnemonic: Fugitive Close) that closes all
 "   vim-fugitive windows, and it works from any window/buffer, and
 "   also from Insert mode.
 "
@@ -50,7 +50,7 @@ let g:loaded_vim_depoxy_fugitive_config = 1
 "   ~/.kit/nvim/tpope/start/vim-fugitive/doc/fugitive.txt
 "
 " - This plugin used to appropriate 'gc' for the global close-all-fugtive-
-"   windows command (now at <Leader>fc).
+"   windows command (now at <LocalLeader>fc).
 "
 "   - But because NeoVim maps comment/uncomment to 'gcc', if we were to
 "     use 'gc', there'd be a second or so delay until Vim runs the 'gc'
@@ -84,21 +84,21 @@ let g:loaded_vim_depoxy_fugitive_config = 1
 
 " USAGE/2023-05-21:
 "
-" - Open blame window with `<Leader>fb`.
+" - Open blame window with `<LocalLeader>fb`.
 "
 "   - Mnemonic: Fugitive Blame
 "
 " - Press `o` on any blame line to open commit.
 "
-" - Use `<Leader>fc` to closes all fugitive windows.
+" - Use `<LocalLeader>fc` to closes all fugitive windows.
 "
 "   - Mnemonic: Fugitive Close
 "
-" SAVVY/2025-02-12: \fb and \fc are the first (n)vim-depoxy <leader>f bindings.
+" SAVVY/2025-02-12: \fb and \fc are the first (n)vim-depoxy <LocalLeader>f bindings.
 
-nnoremap <silent> <leader>fc :call git_fugitive_window_cleanup#close_git_windows()<CR>
-inoremap <silent> <leader>fc <C-o>:call git_fugitive_window_cleanup#close_git_windows()<CR>
+nnoremap <silent> <LocalLeader>fc :call git_fugitive_window_cleanup#close_git_windows()<CR>
+inoremap <silent> <LocalLeader>fc <C-o>:call git_fugitive_window_cleanup#close_git_windows()<CR>
 
-nnoremap <silent> <leader>fb :Git blame<CR>
-inoremap <silent> <leader>fb <C-o>:Git blame<CR>
+nnoremap <silent> <LocalLeader>fb :Git blame<CR>
+inoremap <silent> <LocalLeader>fb <C-o>:Git blame<CR>
 
