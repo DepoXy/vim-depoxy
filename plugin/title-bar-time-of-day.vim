@@ -50,5 +50,7 @@ endif
 call g:embrace#titlebar#Setup({
   \ 'titlebar_disable': 0,
   \ 'clock_rate': 2500,
+  \ 'titlebar_proportionally_spaced': 0,
+  \ 'friendly_name_root': '',
   \ })
 
